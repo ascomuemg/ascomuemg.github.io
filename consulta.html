@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consultar pedido · Ascom UEMG</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#002B5C">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="stylesheet" href="demandas.css">
+</head>
+<body>
+<header class="topo"><div class="linha">
+  <img src="icone-192.png" alt="">
+  <div><b>Consultar pedido</b><span>Assessoria de Comunicação · UEMG</span></div>
+</div></header>
+<main>
+  <h1>Situação do seu pedido de divulgação</h1>
+  <p class="sub">Informe o protocolo recebido no envio e o mesmo e-mail usado no formulário.</p>
+  <form id="consulta" class="bloco" novalidate>
+    <label class="campo" for="protocolo">Protocolo</label>
+    <input type="text" id="protocolo" required maxlength="30" placeholder="Ex.: 2026-0001-K7P" autocapitalize="characters">
+    <label class="campo" for="email">E-mail</label>
+    <input type="email" id="email" required maxlength="160" autocomplete="email">
+    <div style="margin-top:16px"><button class="botao" id="botao" type="submit">Consultar</button></div>
+  </form>
+  <div id="erro" class="msg erro oculto" role="alert"></div>
+  <div id="resultado" class="bloco oculto" aria-live="polite">
+    <div class="ajuda">Protocolo <span id="r-protocolo"></span></div>
+    <h2 id="r-titulo"></h2>
+    <p><b>Situação:</b> <span id="r-situacao"></span></p>
+    <p id="r-formato-linha" class="oculto"><b>Formato:</b> <span id="r-formato"></span></p>
+    <div id="r-resposta-linha" class="msg info oculto"><b>Mensagem da Ascom:</b> <span id="r-resposta"></span></div>
+    <p class="ajuda" id="r-datas"></p>
+  </div>
+  <p><a href="index.html">← Fazer um novo pedido</a></p>
+  <p class="rodape">Dúvidas: <a href="mailto:ascom.demandas.uemg@gmail.com">ascom.demandas.uemg@gmail.com</a> ·
+    <a href="privacidade.html">Aviso de privacidade e Termos de uso</a></p>
+</main>
+<script src="config.js"></script>
+<script src="demandas.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  $("consulta").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    $("erro").classList.add("oculto");
+    $("resultado").classList.add("oculto");
+    var p = $("protocolo").value.trim().toUpperCase(), e = $("email").value.trim();
+    if (!p || !e) { $("erro").textContent = "Informe o protocolo e o e-mail."; $("erro").classList.remove("oculto"); return; }
+    $("botao").disabled = true;
+    window.farolChamar({ acao: "consultar", protocolo: p, email: e }).then(function (r) {
+      $("r-protocolo").textContent = r.protocolo;
+      $("r-titulo").textContent = r.titulo || "";
+      $("r-situacao").textContent = r.situacao;
+      $("r-formato").textContent = r.formato || "";
+      $("r-formato-linha").classList.toggle("oculto", !r.formato);
+      $("r-resposta").textContent = r.resposta || "";
+      $("r-resposta-linha").classList.toggle("oculto", !r.resposta);
+      $("r-datas").textContent = "Recebido em " + window.farolDataBR(r.recebido_em) +
+        (r.atualizado_em && r.atualizado_em !== r.recebido_em ? " · atualizado em " + window.farolDataBR(r.atualizado_em) : "");
+      $("resultado").classList.remove("oculto");
+    }).catch(function (err) {
+      $("erro").textContent = err.message;
+      $("erro").classList.remove("oculto");
+    }).then(function () { $("botao").disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
