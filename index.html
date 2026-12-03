@@ -37,12 +37,22 @@
       <input type="text" id="nome" name="nome" required maxlength="120" autocomplete="name">
       <div class="duas">
         <div>
-          <label class="campo" for="email">E-mail <span class="ajuda">Para a Ascom falar com você sobre o pedido</span></label>
+          <label class="campo" for="email">E-mail</label>
           <input type="email" id="email" name="email" required maxlength="160" autocomplete="email">
         </div>
         <div>
+          <label class="campo" for="telefone">Telefone ou WhatsApp</label>
+          <input type="tel" id="telefone" name="telefone" required maxlength="40" autocomplete="tel">
+        </div>
+      </div>
+      <div class="duas">
+        <div>
           <label class="campo" for="unidade">Unidade</label>
           <select id="unidade" name="unidade" required><option value="">Escolha…</option></select>
+        </div>
+        <div>
+          <label class="campo" for="curso">Curso, programa ou setor <span class="opc">(opcional)</span></label>
+          <input type="text" id="curso" name="curso" maxlength="160">
         </div>
       </div>
     </div>
@@ -64,7 +74,8 @@
       <label class="campo" for="titulo">Título <span class="ajuda">Ex.: "Semana de Engenharia de Divinópolis discute energia solar"</span></label>
       <input type="text" id="titulo" name="titulo" required maxlength="200">
       <label class="campo" for="resumo">Conte o que é
-        <span class="ajuda">O quê, quem, quando, onde e como participar. Pode colar um release pronto.</span></label>
+        <span class="ajuda">O que acontece, quem organiza e participa, por que é importante e como participar. Pode
+          colar um release pronto.</span></label>
       <textarea id="resumo" name="resumo" required maxlength="8000"></textarea>
       <div class="contador"><span id="cont">0</span> caracteres · mínimo 80</div>
       <div class="duas">
@@ -73,8 +84,35 @@
           <input type="date" id="data_inicio" name="data_inicio">
         </div>
         <div>
-          <label class="campo" for="link">Link <span class="opc">(opcional)</span></label>
-          <input type="url" id="link" name="link" maxlength="400" placeholder="https://">
+          <label class="campo" for="data_fim">Até <span class="opc">(se durar mais de um dia)</span></label>
+          <input type="date" id="data_fim" name="data_fim">
+        </div>
+      </div>
+      <div class="duas">
+        <div>
+          <label class="campo" for="horario">Horário <span class="opc">(se houver)</span></label>
+          <input type="text" id="horario" name="horario" maxlength="80" placeholder="Ex.: 19h às 22h">
+        </div>
+        <div>
+          <label class="campo" for="local">Local <span class="opc">(se houver)</span></label>
+          <input type="text" id="local" name="local" maxlength="200" placeholder="Ex.: Auditório da unidade ou on-line">
+        </div>
+      </div>
+      <label class="campo" for="link">Link de inscrição ou de mais informações <span class="opc">(opcional)</span></label>
+      <input type="url" id="link" name="link" maxlength="400" placeholder="https://">
+    </div>
+
+    <div class="bloco">
+      <h2>Entrevista</h2>
+      <p class="dica">Quem a Ascom pode procurar para falar sobre o assunto. Informe só se a pessoa concordou.</p>
+      <div class="duas">
+        <div>
+          <label class="campo" for="porta_voz_nome">Nome e função <span class="opc">(opcional)</span></label>
+          <input type="text" id="porta_voz_nome" maxlength="140" placeholder="Ex.: Ana Souza, coordenadora do projeto">
+        </div>
+        <div>
+          <label class="campo" for="porta_voz_contato">Telefone ou e-mail <span class="opc">(opcional)</span></label>
+          <input type="text" id="porta_voz_contato" maxlength="140">
         </div>
       </div>
     </div>
@@ -88,6 +126,8 @@
       </div>
       <input type="file" id="arquivos" multiple accept=".jpg,.jpeg,.png,.webp,.pdf,.docx,.txt,image/jpeg,image/png,image/webp,application/pdf" class="oculto">
       <ul class="lista-arq" id="lista-arq"></ul>
+      <label class="campo" for="credito_imagens">Crédito das fotos <span class="opc">(quem fotografou)</span></label>
+      <input type="text" id="credito_imagens" name="credito_imagens" maxlength="300">
     </div>
 
     <div class="declara">

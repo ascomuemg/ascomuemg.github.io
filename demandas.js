@@ -132,10 +132,12 @@
     ev.preventDefault();
     $("erros").classList.add("oculto");
     var faltas = [];
-    var obrig = { nome: "Nome", email: "E-mail", unidade: "Unidade", tipo: "O que divulgar", titulo: "Título" };
+    var obrig = { nome: "Nome", email: "E-mail", telefone: "Telefone ou WhatsApp", unidade: "Unidade", tipo: "O que divulgar",
+      titulo: "Título" };
     Object.keys(obrig).forEach(function (k) { if (!valor(k)) faltas.push("Preencha: " + obrig[k] + "."); });
     if (valor("email") && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(valor("email"))) faltas.push("Confira o e-mail.");
     if (valor("resumo").length < 80) faltas.push("Conte um pouco mais sobre a atividade (pelo menos 80 caracteres).");
+    if (valor("data_inicio") && valor("data_fim") && valor("data_fim") < valor("data_inicio")) faltas.push("A data final é anterior à inicial.");
     if (!$("c_termos").checked) faltas.push("Marque que leu e aceita o Aviso de privacidade e os Termos de uso.");
     faltas = faltas.filter(function (t, i) { return faltas.indexOf(t) === i; });
     if (faltas.length) { erro(faltas); return; }
@@ -161,7 +163,9 @@
       var corpo = { acao: "enviar", site: form.site.value, aberto_ha: Date.now() - aberto, arquivos: lista,
         vinculo: "Não informado",
         consentimentos: { privacidade: true, veracidade: true, direitos: true, sem_garantia: true } };
-      ["nome", "email", "unidade", "tipo", "titulo", "resumo", "data_inicio", "link"].forEach(function (k) { corpo[k] = valor(k); });
+      ["nome", "email", "telefone", "unidade", "curso", "tipo", "titulo", "resumo", "data_inicio", "data_fim", "horario",
+        "local", "link", "credito_imagens"].forEach(function (k) { corpo[k] = valor(k); });
+      corpo.porta_voz = [valor("porta_voz_nome"), valor("porta_voz_contato")].filter(Boolean).join(" · ");
       corpo.cidade = CIDADE[valor("unidade")] || "";
       return chamar(corpo);
     }).then(function (r) {
