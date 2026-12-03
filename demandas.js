@@ -3,8 +3,14 @@
 (function () {
   "use strict";
   var CFG = window.FAROL_DEMANDAS || {};
-  // [nome como no Farol, cidade] — a mesma lista do Calendário (config_calendario_padrao.yaml)
+  // [nome como no Farol, cidade] — unidades: a mesma lista do Calendário (config_calendario_padrao.yaml);
+  // Reitoria: os órgãos da página "A Reitoria" do uemg.br. Iguais a UNIDADES em farol/modulos/demandas/site_paginas.py
   var BH = "Belo Horizonte";
+  var REITORIA = [
+    ["Gabinete da Reitoria e assessorias", BH], ["Pró-Reitoria de Graduação", BH],
+    ["Pró-Reitoria de Pesquisa e Pós-Graduação", BH], ["Pró-Reitoria de Extensão", BH],
+    ["Pró-Reitoria de Planejamento, Gestão e Finanças", BH], ["Outro órgão da Reitoria", BH]
+  ];
   var UNIDADES = [
     ["Escola de Design", BH], ["Escola de Música", BH], ["Escola Guignard", BH], ["Faculdade de Educação (FaE)", BH],
     ["Faculdade de Políticas Públicas e Gestão de Negócios (FaPPGeN)", BH],
@@ -13,10 +19,10 @@
     ["Unidade Diamantina", "Diamantina"], ["Unidade Divinópolis", "Divinópolis"], ["Unidade Frutal", "Frutal"],
     ["Unidade Guanhães", "Guanhães"], ["Unidade Ibirité", "Ibirité"], ["Unidade Ituiutaba", "Ituiutaba"],
     ["Unidade João Monlevade", "João Monlevade"], ["Unidade Leopoldina", "Leopoldina"], ["Unidade Passos", "Passos"],
-    ["Unidade Poços de Caldas", "Poços de Caldas"], ["Unidade Ubá", "Ubá"], ["Reitoria e órgãos centrais", BH]
+    ["Unidade Poços de Caldas", "Poços de Caldas"], ["Unidade Ubá", "Ubá"]
   ];
   var CIDADE = {};
-  UNIDADES.forEach(function (u) { CIDADE[u[0]] = u[1]; });
+  REITORIA.concat(UNIDADES).forEach(function (u) { CIDADE[u[0]] = u[1]; });
   var TIPOS = { "image/jpeg": 1, "image/png": 1, "image/webp": 1, "application/pdf": 1, "text/plain": 1,
     "application/vnd.openxmlformats-officedocument.wordprocessingml.document": 1 };
   var MAX_ARQ = 10, MAX_TOTAL = 24 * 1024 * 1024, MAX_UM = 12 * 1024 * 1024, LADO = 2400;
@@ -44,10 +50,15 @@
   if (!form) return;
   if (!CFG.endpoint) { $("aviso-ativacao").classList.remove("oculto"); $("enviar").disabled = true; }
   var sel = $("unidade");
-  UNIDADES.forEach(function (u) {
-    var o = document.createElement("option");
-    o.value = u[0]; o.textContent = u[1] === BH ? u[0] + " · Belo Horizonte" : u[0];
-    sel.appendChild(o);
+  [["Reitoria", REITORIA, false], ["Unidades acadêmicas", UNIDADES, true]].forEach(function (g) {
+    var grupo = document.createElement("optgroup");
+    grupo.label = g[0];
+    g[1].forEach(function (u) {
+      var o = document.createElement("option");
+      o.value = u[0]; o.textContent = g[2] && u[1] === BH ? u[0] + " · Belo Horizonte" : u[0];
+      grupo.appendChild(o);
+    });
+    sel.appendChild(grupo);
   });
   var resumo = $("resumo");
   resumo.addEventListener("input", function () { $("cont").textContent = resumo.value.trim().length; });
