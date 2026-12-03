@@ -132,14 +132,11 @@
     ev.preventDefault();
     $("erros").classList.add("oculto");
     var faltas = [];
-    var obrig = { nome: "Nome", email: "E-mail", vinculo: "Vínculo", unidade: "Unidade", tipo: "O que divulgar", titulo: "Título" };
+    var obrig = { nome: "Nome", email: "E-mail", unidade: "Unidade", tipo: "O que divulgar", titulo: "Título" };
     Object.keys(obrig).forEach(function (k) { if (!valor(k)) faltas.push("Preencha: " + obrig[k] + "."); });
     if (valor("email") && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(valor("email"))) faltas.push("Confira o e-mail.");
-    if (valor("resumo").length < 80) faltas.push("O texto para a Ascom precisa de pelo menos 80 caracteres.");
-    if (valor("data_inicio") && valor("data_fim") && valor("data_fim") < valor("data_inicio")) faltas.push("A data de fim é anterior à de início.");
-    ["c_privacidade", "c_veracidade", "c_direitos", "c_sem_garantia"].forEach(function (k) {
-      if (!$(k).checked) faltas.push("Marque as quatro declarações do item 5.");
-    });
+    if (valor("resumo").length < 80) faltas.push("Conte um pouco mais sobre a atividade (pelo menos 80 caracteres).");
+    if (!$("c_termos").checked) faltas.push("Marque que leu e aceita o Aviso de privacidade e os Termos de uso.");
     faltas = faltas.filter(function (t, i) { return faltas.indexOf(t) === i; });
     if (faltas.length) { erro(faltas); return; }
 
@@ -159,12 +156,12 @@
       }));
     }).then(function (lista) {
       barra.style.width = "45%"; txt.textContent = "Enviando para a Ascom… (não feche esta página)";
-      var formatos = Array.prototype.map.call(document.querySelectorAll("#formatos input:checked"), function (c) { return c.value; });
-      var corpo = { acao: "enviar", site: form.site.value, aberto_ha: Date.now() - aberto, arquivos: lista, formatos_pedidos: formatos,
+      // Uma caixa só aceita os Termos, que trazem as quatro declarações (item 4); o recebedor registra as quatro.
+      // O vínculo deixou de ser perguntado: o recebedor ainda exige o campo.
+      var corpo = { acao: "enviar", site: form.site.value, aberto_ha: Date.now() - aberto, arquivos: lista,
+        vinculo: "Não informado",
         consentimentos: { privacidade: true, veracidade: true, direitos: true, sem_garantia: true } };
-      ["nome", "email", "telefone", "vinculo", "unidade", "curso", "tipo", "titulo", "resumo", "data_inicio", "data_fim",
-        "horario", "modalidade", "local", "publico", "abrangencia", "link", "porta_voz", "ponto_focal", "ponto_focal_nome",
-        "credito_imagens", "links_materiais"].forEach(function (k) { corpo[k] = valor(k); });
+      ["nome", "email", "unidade", "tipo", "titulo", "resumo", "data_inicio", "link"].forEach(function (k) { corpo[k] = valor(k); });
       corpo.cidade = CIDADE[valor("unidade")] || "";
       return chamar(corpo);
     }).then(function (r) {

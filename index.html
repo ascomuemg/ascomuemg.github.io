@@ -19,16 +19,12 @@
 <main>
 <section id="tela-form">
   <h1>Conte para a Ascom o que está acontecendo na sua unidade</h1>
-  <p class="sub">Eventos, projetos, pesquisas, prêmios e conquistas das 22 unidades da UEMG. O pedido chega direto à
-    Assessoria de Comunicação, que avalia e decide se haverá divulgação e em que formato. Leva uns 10 minutos.</p>
+  <p class="sub">Envie com pelo menos <b>10 dias úteis</b> de antecedência sempre que possível. A Ascom avalia cada
+    pedido e decide se haverá divulgação e em que formato. Já enviou?
+    <a href="consulta.html">Consulte a situação do seu pedido</a>.</p>
 
   <div id="aviso-ativacao" class="msg aviso oculto">Este canal está em ativação e ainda não recebe pedidos. Enquanto
     isso, escreva para <a href="mailto:ascom.demandas.uemg@gmail.com">ascom.demandas.uemg@gmail.com</a>.</div>
-
-  <div class="msg info">
-    <b>Antes de começar:</b> envie com pelo menos <b>10 dias úteis</b> de antecedência sempre que possível. O envio
-    não garante a divulgação. Já enviou? <a href="consulta.html">Consulte a situação do seu pedido</a>.
-  </div>
 
   <form id="form" novalidate>
     <div class="armadilha" aria-hidden="true">
@@ -36,43 +32,23 @@
     </div>
 
     <div class="bloco">
-      <h2>1. Sobre você</h2>
-      <p class="dica">Usamos estes dados só para falar com você sobre este pedido.</p>
-      <label class="campo" for="nome">Nome completo</label>
+      <h2>Seus dados</h2>
+      <label class="campo" for="nome">Nome</label>
       <input type="text" id="nome" name="nome" required maxlength="120" autocomplete="name">
       <div class="duas">
         <div>
-          <label class="campo" for="email">E-mail <span class="ajuda">De preferência o institucional (@uemg.br)</span></label>
+          <label class="campo" for="email">E-mail <span class="ajuda">Para a Ascom falar com você sobre o pedido</span></label>
           <input type="email" id="email" name="email" required maxlength="160" autocomplete="email">
-        </div>
-        <div>
-          <label class="campo" for="telefone">Telefone ou WhatsApp <span class="opc">(opcional)</span></label>
-          <input type="tel" id="telefone" name="telefone" maxlength="40" autocomplete="tel">
-        </div>
-      </div>
-      <div class="duas">
-        <div>
-          <label class="campo" for="vinculo">Seu vínculo com a UEMG</label>
-          <select id="vinculo" name="vinculo" required>
-            <option value="">Escolha…</option>
-            <option>Professor(a)</option><option>Coordenador(a) de curso ou programa</option>
-            <option>Diretor(a) ou vice-diretor(a) de unidade</option><option>Técnico(a) administrativo(a)</option>
-            <option>Assessor(a) ou ponto focal de comunicação</option><option>Estudante (com orientação de professor)</option>
-            <option>Outro</option>
-          </select>
         </div>
         <div>
           <label class="campo" for="unidade">Unidade</label>
           <select id="unidade" name="unidade" required><option value="">Escolha…</option></select>
         </div>
       </div>
-      <label class="campo" for="curso">Curso, programa ou setor <span class="opc">(opcional)</span></label>
-      <input type="text" id="curso" name="curso" maxlength="160">
     </div>
 
     <div class="bloco">
-      <h2>2. A atividade</h2>
-      <p class="dica">Quanto mais completo, mais rápido a Ascom consegue avaliar.</p>
+      <h2>O pedido</h2>
       <label class="campo" for="tipo">O que você quer divulgar?</label>
       <select id="tipo" name="tipo" required>
         <option value="">Escolha…</option>
@@ -87,113 +63,38 @@
       </select>
       <label class="campo" for="titulo">Título <span class="ajuda">Ex.: "Semana de Engenharia de Divinópolis discute energia solar"</span></label>
       <input type="text" id="titulo" name="titulo" required maxlength="200">
-      <label class="campo" for="resumo">Texto para a Ascom (release ou resumo)
-        <span class="ajuda">Responda: o quê, quem, quando, onde, por que é importante e como participar. Pode colar um release pronto.</span></label>
+      <label class="campo" for="resumo">Conte o que é
+        <span class="ajuda">O quê, quem, quando, onde e como participar. Pode colar um release pronto.</span></label>
       <textarea id="resumo" name="resumo" required maxlength="8000"></textarea>
       <div class="contador"><span id="cont">0</span> caracteres · mínimo 80</div>
       <div class="duas">
         <div>
-          <label class="campo" for="data_inicio">Data (início) <span class="opc">(se houver)</span></label>
+          <label class="campo" for="data_inicio">Data <span class="opc">(se houver)</span></label>
           <input type="date" id="data_inicio" name="data_inicio">
         </div>
         <div>
-          <label class="campo" for="data_fim">Data (fim) <span class="opc">(se durar mais de um dia)</span></label>
-          <input type="date" id="data_fim" name="data_fim">
+          <label class="campo" for="link">Link <span class="opc">(opcional)</span></label>
+          <input type="url" id="link" name="link" maxlength="400" placeholder="https://">
         </div>
       </div>
-      <div class="duas">
-        <div>
-          <label class="campo" for="horario">Horário <span class="opc">(opcional)</span></label>
-          <input type="text" id="horario" name="horario" maxlength="80" placeholder="Ex.: 19h às 22h">
-        </div>
-        <div>
-          <label class="campo" for="modalidade">Formato</label>
-          <select id="modalidade" name="modalidade">
-            <option value="">Não se aplica</option><option>Presencial</option><option>On-line</option><option>Híbrido</option>
-          </select>
-        </div>
-      </div>
-      <label class="campo" for="local">Local <span class="opc">(opcional)</span></label>
-      <input type="text" id="local" name="local" maxlength="200" placeholder="Ex.: Auditório da Unidade Divinópolis">
-      <div class="duas">
-        <div>
-          <label class="campo" for="publico">Para quem é?</label>
-          <select id="publico" name="publico">
-            <option value="">Escolha…</option>
-            <option>Aberto ao público</option><option>Comunidade acadêmica da UEMG</option>
-            <option>Escolas e estudantes da educação básica</option><option>Público específico (profissionais, gestores…)</option>
-            <option>Não se aplica</option>
-          </select>
-        </div>
-        <div>
-          <label class="campo" for="abrangencia">Alcance</label>
-          <select id="abrangencia" name="abrangencia">
-            <option value="">Escolha…</option>
-            <option>Local</option><option>Regional</option><option>Estadual</option><option>Nacional</option><option>Internacional</option>
-          </select>
-        </div>
-      </div>
-      <label class="campo" for="link">Link de inscrição ou de mais informações <span class="opc">(opcional)</span></label>
-      <input type="url" id="link" name="link" maxlength="400" placeholder="https://">
-      <label class="campo" for="porta_voz">Quem pode dar entrevista? <span class="opc">(opcional)</span>
-        <span class="ajuda">Nome, função e contato. Informe só se a pessoa concordou.</span></label>
-      <input type="text" id="porta_voz" name="porta_voz" maxlength="300">
     </div>
 
     <div class="bloco">
-      <h2>3. Divulgação</h2>
-      <label class="campo">Que tipo de divulgação você imagina? <span class="opc">(a decisão final é da Ascom)</span></label>
-      <div class="opcoes" id="formatos">
-        <label><input type="checkbox" value="Matéria no site da UEMG"> Matéria no site da UEMG</label>
-        <label><input type="checkbox" value="Post no Instagram"> Post no Instagram</label>
-        <label><input type="checkbox" value="Story"> Story</label>
-        <label><input type="checkbox" value="Cobertura no dia (foto ou vídeo)"> Cobertura no dia (foto ou vídeo)</label>
-        <label><input type="checkbox" value="Envio para a imprensa"> Envio para a imprensa</label>
-        <label><input type="checkbox" value="Não sei: a Ascom decide"> Não sei: a Ascom decide</label>
-      </div>
-      <label class="campo" for="ponto_focal">O assessor ou ponto focal de comunicação da sua unidade sabe deste pedido?</label>
-      <select id="ponto_focal" name="ponto_focal">
-        <option value="">Escolha…</option>
-        <option>Sim</option><option>Não</option><option>Minha unidade não tem</option><option>Não sei quem é</option>
-      </select>
-      <label class="campo" for="ponto_focal_nome">Nome do ponto focal <span class="opc">(opcional)</span></label>
-      <input type="text" id="ponto_focal_nome" name="ponto_focal_nome" maxlength="120">
-    </div>
-
-    <div class="bloco">
-      <h2>4. Fotos e arquivos <span class="opc" style="font-weight:400;font-size:.9rem">(opcional)</span></h2>
-      <p class="dica">Fotos em boa resolução ajudam muito. Aceitamos JPG, PNG, WebP, PDF, DOCX e TXT: até 10 arquivos.
-        As fotos são reduzidas automaticamente para o envio. Vídeos e arquivos grandes: use um link (Drive, YouTube,
-        WeTransfer) no campo abaixo.</p>
+      <h2>Fotos e arquivos <span class="opc" style="font-weight:400;font-size:.9rem">(opcional)</span></h2>
       <div class="arrastar" id="arrastar" tabindex="0" role="button" aria-describedby="arq-ajuda">
         <strong>Escolher arquivos</strong> ou arraste para cá
-        <div class="ajuda" id="arq-ajuda">Não envie documentos pessoais (RG, CPF) nem dados de saúde.</div>
+        <div class="ajuda" id="arq-ajuda">Até 10 arquivos (fotos, PDF, DOCX ou TXT). Vídeos: cole um link no texto.
+          Não envie documentos pessoais.</div>
       </div>
       <input type="file" id="arquivos" multiple accept=".jpg,.jpeg,.png,.webp,.pdf,.docx,.txt,image/jpeg,image/png,image/webp,application/pdf" class="oculto">
       <ul class="lista-arq" id="lista-arq"></ul>
-      <label class="campo" for="credito_imagens">Crédito das fotos <span class="opc">(quem fotografou)</span></label>
-      <input type="text" id="credito_imagens" name="credito_imagens" maxlength="300">
-      <label class="campo" for="links_materiais">Links de outros materiais <span class="opc">(opcional)</span></label>
-      <textarea id="links_materiais" name="links_materiais" maxlength="1500" style="min-height:80px" placeholder="Um link por linha"></textarea>
     </div>
 
-    <div class="bloco">
-      <h2>5. Declarações</h2>
-      <p class="dica">Leia o <a href="privacidade.html" target="_blank" rel="noopener">Aviso de privacidade e Termos de uso</a>
-        (abre em outra aba). As quatro declarações são obrigatórias.</p>
-      <div class="declara">
-        <label><input type="checkbox" id="c_privacidade"> <span>Li o Aviso de privacidade e os Termos de uso e concordo
-          com o tratamento dos meus dados para a análise deste pedido.</span></label>
-        <label><input type="checkbox" id="c_veracidade"> <span>As informações são verdadeiras, a atividade é
-          institucional (sem fins comerciais, político-partidários ou de promoção pessoal) e tenho autorização da
-          coordenação ou direção responsável para divulgá-la.</span></label>
-        <label><input type="checkbox" id="c_direitos"> <span>Tenho os direitos sobre os textos e imagens enviados ou
-          autorização de quem os tem; tenho autorização de uso de imagem das pessoas que aparecem nas fotos (e dos pais
-          ou responsáveis, no caso de crianças e adolescentes); e autorizo a UEMG a usar, editar e publicar esse material
-          em seus canais institucionais, sem custo, com crédito quando informado.</span></label>
-        <label><input type="checkbox" id="c_sem_garantia"> <span>Sei que o envio não garante a divulgação: a Ascom
-          avalia cada pedido e decide se haverá divulgação, o formato, a data e a edição do texto.</span></label>
-      </div>
+    <div class="declara">
+      <label><input type="checkbox" id="c_termos"> <span>Li e aceito o
+        <a href="privacidade.html" target="_blank" rel="noopener">Aviso de privacidade e os Termos de uso</a>: as
+        informações são verdadeiras, tenho autorização para divulgar a atividade e para o uso dos textos e imagens
+        (inclusive das pessoas nas fotos), e sei que a Ascom decide se e como divulga.</span></label>
     </div>
 
     <div id="erros" class="msg erro oculto" role="alert" tabindex="-1"></div>
