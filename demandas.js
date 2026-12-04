@@ -23,6 +23,7 @@
   ];
   var CIDADE = {};
   REITORIA.concat(UNIDADES).forEach(function (u) { CIDADE[u[0]] = u[1]; });
+  window.farolUnidades = { BH: BH, REITORIA: REITORIA, UNIDADES: UNIDADES, CIDADE: CIDADE };   // usado em grafica.js
   var TIPOS = { "image/jpeg": 1, "image/png": 1, "image/webp": 1, "application/pdf": 1, "text/plain": 1,
     "application/vnd.openxmlformats-officedocument.wordprocessingml.document": 1 };
   var MAX_ARQ = 10, MAX_TOTAL = 24 * 1024 * 1024, MAX_UM = 12 * 1024 * 1024, LADO = 2400;

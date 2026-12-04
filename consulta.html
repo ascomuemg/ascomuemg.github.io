@@ -15,8 +15,9 @@
   <div><b>Consultar pedido</b><span>Assessoria de Comunicação · UEMG</span></div>
 </div></header>
 <main>
-  <h1>Situação do seu pedido de divulgação</h1>
-  <p class="sub">Informe o protocolo recebido no envio e o mesmo e-mail usado no formulário.</p>
+  <h1>Situação do seu pedido</h1>
+  <p class="sub">Vale para pedidos de divulgação e de impressão à Gráfica (protocolo que começa com G). Informe o
+    protocolo recebido no envio e o mesmo e-mail usado no formulário.</p>
   <form id="consulta" class="bloco" novalidate>
     <label class="campo" for="protocolo">Protocolo</label>
     <input type="text" id="protocolo" required maxlength="30" placeholder="Ex.: 2026-0001-K7P" autocapitalize="characters">
@@ -30,10 +31,11 @@
     <h2 id="r-titulo"></h2>
     <p><b>Situação:</b> <span id="r-situacao"></span></p>
     <p id="r-formato-linha" class="oculto"><b>Formato:</b> <span id="r-formato"></span></p>
+    <p id="r-prazo-linha" class="oculto"><b>Pronto até:</b> <span id="r-prazo"></span></p>
     <div id="r-resposta-linha" class="msg info oculto"><b>Mensagem da Ascom:</b> <span id="r-resposta"></span></div>
     <p class="ajuda" id="r-datas"></p>
   </div>
-  <p><a href="index.html">← Fazer um novo pedido</a></p>
+  <p><a href="index.html">← Pedir divulgação</a> · <a href="grafica.html">Pedir impressão à Gráfica</a></p>
   <p class="rodape">Dúvidas: <a href="mailto:ascom.demandas.uemg@gmail.com">ascom.demandas.uemg@gmail.com</a> ·
     <a href="privacidade.html">Aviso de privacidade e Termos de uso</a></p>
 </main>
@@ -55,6 +57,8 @@
       $("r-situacao").textContent = r.situacao;
       $("r-formato").textContent = r.formato || "";
       $("r-formato-linha").classList.toggle("oculto", !r.formato);
+      $("r-prazo").textContent = r.prazo ? r.prazo.split("-").reverse().join("/") : "";
+      $("r-prazo-linha").classList.toggle("oculto", !r.prazo);
       $("r-resposta").textContent = r.resposta || "";
       $("r-resposta-linha").classList.toggle("oculto", !r.resposta);
       $("r-datas").textContent = "Recebido em " + window.farolDataBR(r.recebido_em) +

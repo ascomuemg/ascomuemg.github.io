@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedido de impressão · Gráfica UEMG</title>
+<meta name="description" content="Canal para pedir impressões à Gráfica da UEMG: cartazes, banners, folders, certificados e crachás.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#002B5C">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="stylesheet" href="demandas.css">
+</head>
+<body>
+<header class="topo"><div class="linha">
+  <img src="icone-192.png" alt="">
+  <div><b>Pedido de impressão</b><span>Gráfica · Assessoria de Comunicação · UEMG</span></div>
+</div></header>
+
+<main>
+<section id="tela-form">
+  <h1>Peça impressões à Gráfica da UEMG</h1>
+  <p class="sub">Escolha o material, diga quanto e para quando precisa e mande a arte (ou peça que a Ascom crie).
+    Envie com pelo menos <b>5 dias úteis</b> de antecedência, ou <b>10 dias úteis</b> se a Ascom for criar a arte.
+    Já enviou? <a href="consulta.html">Acompanhe pelo protocolo</a>.</p>
+
+  <div id="aviso-ativacao" class="msg aviso oculto">Este canal está em ativação e ainda não recebe pedidos. Enquanto
+    isso, escreva para <a href="mailto:ascom.demandas.uemg@gmail.com">ascom.demandas.uemg@gmail.com</a>.</div>
+
+  <form id="form-grafica" novalidate>
+    <div class="armadilha" aria-hidden="true">
+      <label>Não preencha este campo <input type="text" name="site" tabindex="-1" autocomplete="off"></label>
+    </div>
+
+    <div class="bloco">
+      <h2>Seus dados</h2>
+      <label class="campo" for="nome">Nome</label>
+      <input type="text" id="nome" required maxlength="120" autocomplete="name">
+      <div class="duas">
+        <div>
+          <label class="campo" for="email">E-mail</label>
+          <input type="email" id="email" required maxlength="160" autocomplete="email">
+        </div>
+        <div>
+          <label class="campo" for="telefone">Telefone ou WhatsApp</label>
+          <input type="tel" id="telefone" required maxlength="40" autocomplete="tel">
+        </div>
+      </div>
+      <div class="duas">
+        <div>
+          <label class="campo" for="unidade">Unidade ou Pró-Reitoria</label>
+          <select id="unidade" required><option value="">Escolha…</option></select>
+        </div>
+        <div>
+          <label class="campo" for="curso">Cargo, curso ou setor <span class="opc">(opcional)</span></label>
+          <input type="text" id="curso" maxlength="160">
+        </div>
+      </div>
+    </div>
+
+    <div class="bloco">
+      <h2><span class="passo">1</span> O que você precisa imprimir?</h2>
+      <label class="campo" for="titulo">Para qual evento ou ação? <span class="ajuda">Ex.: "Semana de Engenharia de Divinópolis"</span></label>
+      <input type="text" id="titulo" required maxlength="200">
+      <p class="campo" id="mat-rotulo" style="font-weight:600;margin:16px 0 4px">Materiais <span class="ajuda">Toque em um ou mais. Cada cartão já traz a especificação padrão.</span></p>
+      <div class="cartoes" id="cartoes" role="group" aria-labelledby="mat-rotulo"></div>
+      <div id="itens" class="itens"></div>
+    </div>
+
+    <div class="bloco">
+      <h2><span class="passo">2</span> Prazo e entrega</h2>
+      <div class="duas">
+        <div>
+          <label class="campo" for="prazo">Preciso pronto até</label>
+          <input type="date" id="prazo" required>
+        </div>
+        <div>
+          <label class="campo" for="data_evento">Data do evento <span class="opc">(se houver)</span></label>
+          <input type="date" id="data_evento">
+        </div>
+      </div>
+      <div id="aviso-prazo" class="msg aviso oculto" aria-live="polite"></div>
+      <p class="campo" style="font-weight:600;margin:16px 0 4px" id="entrega-rotulo">Retirada ou entrega</p>
+      <div class="opcoes" role="radiogroup" aria-labelledby="entrega-rotulo">
+        <label><input type="radio" name="entrega" value="retirar"> <span>Vou retirar na Gráfica</span></label>
+        <label><input type="radio" name="entrega" value="enviar"> <span>Enviar para a minha unidade ou setor</span></label>
+      </div>
+      <div id="bloco-local" class="oculto">
+        <label class="campo" for="local_entrega">Para onde enviar <span class="ajuda">Unidade, setor, sala e quem recebe</span></label>
+        <input type="text" id="local_entrega" maxlength="300">
+      </div>
+    </div>
+
+    <div class="bloco">
+      <h2><span class="passo">3</span> A arte</h2>
+      <div class="opcoes escolha-arte" role="radiogroup" aria-label="A arte">
+        <label class="opcao-grande"><input type="radio" name="arte" value="pronta">
+          <span><b>Já tenho a arte</b><span class="ajuda">Anexe o arquivo final, de preferência em PDF. A Ascom confere se
+            segue a identidade visual da UEMG antes de imprimir.</span></span></label>
+        <label class="opcao-grande"><input type="radio" name="arte" value="criar">
+          <span><b>Preciso que a Ascom crie a arte</b><span class="ajuda">Mande os textos e as informações abaixo
+            (e logos ou fotos, se houver). Você recebe uma prévia para aprovar.</span></span></label>
+      </div>
+      <label class="campo" for="resumo" id="resumo-rotulo">Observações <span class="opc">(opcional)</span></label>
+      <textarea id="resumo" maxlength="8000" style="min-height:130px"></textarea>
+      <div class="arrastar" id="arrastar" tabindex="0" role="button" aria-describedby="arq-ajuda" style="margin-top:14px">
+        <strong>Escolher arquivos</strong> ou arraste para cá
+        <div class="ajuda" id="arq-ajuda">Até 10 arquivos (PDF, JPG, PNG, WebP, DOCX ou TXT), até 12 MB cada. Arquivo
+          maior: cole um link nas observações.</div>
+      </div>
+      <input type="file" id="arquivos" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.docx,.txt,application/pdf,image/jpeg,image/png,image/webp" class="oculto">
+      <ul class="lista-arq" id="lista-arq"></ul>
+    </div>
+
+    <div class="declara">
+      <label><input type="checkbox" id="c_termos"> <span>Li e aceito o
+        <a href="privacidade.html" target="_blank" rel="noopener">Aviso de privacidade e os Termos de uso</a>: as
+        informações são verdadeiras, o material é institucional e tenho autorização para usar os textos e as imagens
+        (inclusive das pessoas nas fotos).</span></label>
+    </div>
+
+    <div id="erros" class="msg erro oculto" role="alert" tabindex="-1"></div>
+    <button class="botao" id="enviar" type="submit">Enviar pedido à Gráfica</button>
+    <div id="progresso" class="oculto" aria-live="polite"><div class="ajuda" id="progresso-txt">Enviando…</div><div class="barra"><i id="progresso-barra"></i></div></div>
+  </form>
+</section>
+
+<section id="tela-ok" class="oculto" tabindex="-1">
+  <h1>Pedido recebido</h1>
+  <div class="msg ok">A Ascom recebeu o seu pedido de impressão. Você acompanha cada passo (arte, aprovação, produção e
+    material pronto) pela consulta, com o protocolo e o seu e-mail.</div>
+  <div class="bloco">
+    <div class="ajuda">Número do protocolo</div>
+    <div class="protocolo" id="protocolo"></div>
+    <p id="resumo-ok"></p>
+    <p>Guarde este número. Com ele e o seu e-mail, você <a href="consulta.html">consulta a situação do pedido</a>.</p>
+    <p class="ajuda" id="recebido"></p>
+    <div class="nao-imprimir" style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="botao sec" type="button" onclick="window.print()">Imprimir ou salvar comprovante</button>
+      <a class="botao sec" href="grafica.html">Fazer outro pedido</a>
+    </div>
+  </div>
+</section>
+
+<p class="rodape">Canal da Assessoria de Comunicação da Universidade do Estado de Minas Gerais para pedidos de
+  impressão à Gráfica. Para pedir divulgação, use o <a href="index.html">pedido de divulgação</a>. ·
+  <a href="privacidade.html">Aviso de privacidade e Termos de uso</a> · Dúvidas:
+  <a href="mailto:ascom.demandas.uemg@gmail.com">ascom.demandas.uemg@gmail.com</a></p>
+</main>
+<script src="config.js"></script>
+<script src="demandas.js"></script>
+<script src="grafica.js"></script>
+</body>
+</html>
